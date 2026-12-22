@@ -1,0 +1,42 @@
+# SCCH Kostenrechner: Wissenslücke
+
+Webrechner für Betriebe: Was kosten Lehrlingsausbildung und Wissensübergabe bei Pensionierungen in den nächsten zwölf Monaten?
+
+**➡ [Rechner öffnen](https://software-competence-center-hagenberg.github.io/wissensluecke/)**
+
+## Was der Rechner ermittelt
+
+| Ergebnis | Inhalt |
+| --- | --- |
+| Lehrlingsausbildung | Zeit der Ausbildenden, Lehrlingseinkommen inkl. Nebenkosten, weitere Ausbildungskosten |
+| Übergabe und Einarbeitung | Übergabezeit der ausscheidenden Personen, bewertetes Produktivitätsdefizit der Nachfolge |
+| Modellkosten | Summe der beiden Bereiche |
+| Opportunitätskosten (optional) | Geschätzter Wert entgangener produktiver Arbeit |
+
+Die Opportunitätskosten werden getrennt ausgewiesen und nicht zu den Modellkosten addiert, damit derselbe Zeitaufwand nicht doppelt zählt. Förderungen und produktive Leistungen der Lehrlinge werden nicht gegengerechnet.
+
+Das eingebaute Beispiel ist fiktiv; seine Werte sind keine Branchenrichtwerte. Formeln, Quellen und Grenzen des Modells sind im Rechner selbst dokumentiert.
+
+## Datenschutz
+
+Die Berechnung läuft vollständig im Browser. Eingaben werden weder übertragen noch gespeichert und gehen beim Neuladen der Seite verloren.
+
+## Entwicklung
+
+Die gesamte Anwendung steckt in [`index.html`](index.html): HTML, CSS, JavaScript und die eingebettete Schrift. Es gibt keine Abhängigkeiten und keinen Build-Schritt. Zum Testen die Datei direkt im Browser öffnen.
+
+Beim Ändern beachten:
+
+- **Content Security Policy:** Externe Skripte, Stylesheets, Schriften und Bilder sowie Netzwerkanfragen sind blockiert. Skripte, Styles und Schriften müssen in der Datei eingebettet sein.
+- **Beispielwerte:** Sie stehen im Attribut `data-demo` des jeweiligen Eingabefelds. Bei Änderungen auch den Quellenhinweis unter dem Feld, die Erläuterungen und das Datum im Abschnitt „Quellen und Grenzen der Berechnung“ prüfen.
+- **Formeln:** Die Berechnung liegt in `calculate()` und `onboarding()`. Bei Änderungen auch den Abschnitt „So wird gerechnet“ anpassen.
+
+## Deployment
+
+GitHub Pages veröffentlicht das Wurzelverzeichnis des Branches `main`. Jeder Push auf `main` geht damit automatisch live, meist innerhalb weniger Minuten. Änderungen daher vorher lokal prüfen.
+
+Die Einstellungen liegen im Repository unter *Settings → Pages*.
+
+## Schrift
+
+[Manrope](https://github.com/sharanda/manrope), eingebettet unter der SIL Open Font License 1.1.
