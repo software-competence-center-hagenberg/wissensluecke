@@ -30,6 +30,7 @@ Beim Ändern beachten:
 - **Content Security Policy:** Externe Skripte, Stylesheets, Schriften und Bilder sowie Netzwerkanfragen sind blockiert. Skripte, Styles und Schriften müssen in der Datei eingebettet sein.
 - **Beispielwerte:** Sie stehen im Attribut `data-demo` des jeweiligen Eingabefelds. Bei Änderungen auch den Quellenhinweis unter dem Feld, die Erläuterungen und das Datum im Abschnitt „Quellen und Grenzen der Berechnung“ prüfen.
 - **Formeln:** Die Berechnung liegt in `calculate()` und `onboarding()`. Bei Änderungen auch den Abschnitt „So wird gerechnet“ anpassen.
+- **Version:** Die Versionsnummer steht im Fußbereich der Seite (`class="version"`) und wird bei Veröffentlichungen von Hand erhöht.
 
 ## Deployment
 
