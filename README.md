@@ -23,6 +23,8 @@ Die Berechnung läuft vollständig im Browser. Eingaben werden nicht übertragen
 
 Nur auf Knopfdruck („Eingaben in diesem Browser merken“) legt der Rechner zusätzlich eine Kopie im `localStorage` ab und lädt sie beim nächsten Öffnen. Spätere Änderungen werden erst mit „Gespeicherte Eingaben aktualisieren“ übernommen. „Gespeicherte Eingaben löschen“ und „Eingaben zurücksetzen“ entfernen die Kopie sofort. Nach 90 Tagen wird sie nicht mehr geladen und beim nächsten Öffnen des Rechners gelöscht.
 
+Das Link-Symbol neben „Ergebnis für zwölf Monate“ kopiert einen Link, der die Eingaben enthält. Sie stehen hinter dem `#` und werden beim Öffnen nicht an den Server gesendet. Wer den Link erhält, kann die Eingaben aber lesen. Werte der Opportunitätskosten sind nur enthalten, wenn deren Schätzung eingeschaltet ist.
+
 Alle GitHub-Pages-Projekte der Organisation teilen sich denselben Origin und könnten technisch auf die Kopie zugreifen.
 
 ## Entwicklung
@@ -34,6 +36,7 @@ Beim Ändern beachten:
 - **Content Security Policy:** Externe Skripte, Stylesheets, Schriften und Bilder sowie Netzwerkanfragen sind blockiert. Skripte, Styles und Schriften müssen in der Datei eingebettet sein.
 - **Beispielwerte:** Sie stehen im Attribut `data-demo` des jeweiligen Eingabefelds. Bei Änderungen auch den Quellenhinweis unter dem Feld, die Erläuterungen und das Datum im Abschnitt „Quellen und Grenzen der Berechnung“ prüfen.
 - **Formeln:** Die Berechnung liegt in `calculate()` und `onboarding()`. Bei Änderungen auch den Abschnitt „So wird gerechnet“ anpassen.
+- **Ergebnislinks:** Sie verwenden die `id` der Eingabefelder als Parameternamen. Werden Felder umbenannt, verlieren bestehende Links die betroffenen Werte. Links speichern keine Ergebnisse; sie werden beim Öffnen neu berechnet. Weicht die Version ab, weist der Rechner darauf hin.
 - **Version:** Die Versionsnummer steht im Fußbereich der Seite (`class="version"`) und wird bei Veröffentlichungen von Hand erhöht.
 
 ## Deployment
