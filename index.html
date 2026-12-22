@@ -212,10 +212,11 @@ h2,h3{break-after:avoid}
 <p><strong>Opportunitätskosten:</strong> Entgangene Stunden je Lehrling bzw. Abgang × jeweilige Anzahl × entgangener Beitrag pro Stunde. Geben Sie 0 ein, wenn kein Produktivitätsverlust angesetzt wird. Der Wert entgangener Arbeit wird getrennt ausgewiesen und nicht zu den betrieblichen Kosten addiert, damit derselbe Zeitaufwand nicht doppelt in einer Gesamtsumme steckt.</p>
 <p>Es werden weder Förderungen noch produktive Leistungen der Lehrlinge gegengerechnet. Der Rechner beziffert Übergabearbeit und schätzbare Folgen von Wissensverlust, nicht den Wert des Erfahrungswissens selbst.</p>
 </details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte. <span class="version">Version 1.0.1</span><br>© 2026 Software Competence Center Hagenberg GmbH</footer>
-<p class="printfooter">Förderungen und produktive Leistungen der Lehrlinge sind nicht gegengerechnet. Berechnet mit dem SCCH Kostenrechner: https://software-competence-center-hagenberg.github.io/wissensluecke/ · © 2026 Software Competence Center Hagenberg GmbH</p></main>
+<p class="printfooter">Förderungen und produktive Leistungen der Lehrlinge sind nicht gegengerechnet. Berechnet mit dem SCCH Kostenrechner<span id="printversion"></span>: https://software-competence-center-hagenberg.github.io/wissensluecke/ · © 2026 Software Competence Center Hagenberg GmbH</p></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+$('printversion').textContent=`, ${document.querySelector('.version').textContent}`;
 const sources=[...document.querySelectorAll('details.proof')];
 const toggle=$('toggleSources');
 function syncSources(){
