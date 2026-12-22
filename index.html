@@ -66,6 +66,7 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 .muted{color:var(--muted)}
 .scch-section>.muted{max-width:760px}
 .footer{padding-block:40px;font-size:16px}
+.printfooter{display:none}
 
 /* 5. App: Legende und Quellenhinweise */
 .green{--dot:var(--source-green)}.yellow{--dot:var(--source-yellow)}.orange{--dot:var(--source-orange)}.grey{--dot:var(--source-grey)}
@@ -120,32 +121,42 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 .method p{margin:14px 0 0;max-width:820px}
 .scch-section--teal :focus-visible{border-radius:var(--radius-small)}
 
+@page{size:A4;margin:14mm 16mm}
 @media print{
-.scch-section{padding:16px 0;background:none;color:var(--ink)}
-.scch-decal::before,.actions,.linkbtn{display:none}
-/* Nur Titel, Eingaben und Ergebnis drucken; Hinweise unter den Feldern beschreiben das Beispiel, nicht die eigenen Werte. */
-.hero p,.intro,.keybox,.notes,.field small,.proof,.method,.footer{display:none}
-.tag,.total strong{color:var(--ink)}
-.card{background:none;color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-.field,.cards,.subresult section,.effort{break-inside:avoid}
+body{font-size:12px;line-height:1.3;font-weight:400}
+/* Nur Titel, Ergebnis und Eingaben drucken; Hinweise unter den Feldern beschreiben das Beispiel, nicht die eigenen Werte. */
+.scch-decal::before,.actions,.linkbtn,.hero p,.intro,.keybox,.notes,.muted,.choice,.field small,.effort small,.proof,.method,.footer{display:none}
+section:has(>#opportunity[hidden]){display:none}
+/* Ergebnis vor den Eingaben */
+main{display:flex;flex-direction:column}
+#inputs{order:1}
+.printfooter{display:block;order:2;margin-top:16px;padding-top:8px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--muted)}
+.scch-section{padding:16px 0 0;background:none;color:var(--ink)}
+.hero{padding:0}
+h1,h2,h3,.tag{color:var(--teal)}
+h1{font-size:21px}h2{font-size:16px}h3{font-size:13px}
+.hero h1{margin:6px 0 0}
+.scch-section>h2{margin-bottom:4px}
 h2,h3{break-after:avoid}
-/* Kompakt, damit Eingaben und Ergebnis auf wenige Seiten passen */
-body{font-size:13px}
-h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
-.hero h1{margin:8px 0 0}
-.scch-section>h2{margin-bottom:8px}
-.scch-label{font-size:13px;margin-bottom:4px}
-.scch-field{height:34px;padding:8px 14px;font-size:14px}
-.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:14px}
-.field{padding-bottom:14px}
-.effort{padding:14px}.effort small{font-size:12px;margin-top:4px}
-.choice{margin:12px 0 6px}
-.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.card{padding:12px}.card strong{font-size:17px}
-.subresult{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:20px}
-.breakdown>div{padding:6px 0}
-.note{margin:16px 0 0}
-.keyitem::before,.field summary::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.field,.cards,.subresult section,.effort{break-inside:avoid}
+/* Ergebnis als Aufstellung mit hervorgehobener Summe */
+.cards{display:block;margin:0}
+.card{flex-direction:row;align-items:baseline;padding:6px 0;background:none;color:var(--ink);border-radius:0}
+.card strong{font-size:15px}
+.total{margin-top:2px;padding:10px 0;border-top:3px solid var(--teal);font-size:16px;font-weight:700}
+.total strong{font-size:26px;color:var(--teal)}
+.total+.card{border-top:1px solid var(--border-soft)}
+.subresult{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:18px}
+.breakdown{margin-top:6px}
+.breakdown>div{padding:4px 0;border-color:var(--border-soft)}
+.note{min-height:0;margin:12px 0 0}
+/* Eingaben als Liste statt als Formularfelder */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.field{display:grid;grid-row:auto;grid-template:auto/minmax(0,1fr) 80px;gap:8px;align-items:end;padding:4px 0;border-bottom:1px solid var(--border-soft)}
+.scch-label{margin:0;font-size:12px;font-weight:400}
+.scch-field{height:16px;padding:0;border-radius:0;box-shadow:none;background:none;font-size:12px;font-weight:600;line-height:16px;text-align:right;font-variant-numeric:tabular-nums}
+.scch-field[aria-invalid="true"]{box-shadow:none;color:var(--error)}
+.effort{margin-top:8px;padding:0;background:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
@@ -186,7 +197,8 @@ h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
 <p><strong>Übergabe:</strong> Anzahl der Pensionsabgänge × (Übergabestunden der ausscheidenden Person × deren Stundensatz + Einarbeitungswochen × Wochenstunden × Defizit in Prozent ÷ 100 × Stundensatz der Nachfolge). Das sind keine Pensionszahlungen. Zugerechnete Personalkosten sind nicht automatisch zusätzliche Auszahlungen.</p>
 <p><strong>Opportunitätskosten:</strong> Entgangene Stunden je Lehrling bzw. Abgang × jeweilige Anzahl × entgangener Beitrag pro Stunde. Geben Sie 0 ein, wenn kein Produktivitätsverlust angesetzt wird. Der Wert entgangener Arbeit wird getrennt ausgewiesen und nicht zu den betrieblichen Kosten addiert, damit derselbe Zeitaufwand nicht doppelt in einer Gesamtsumme steckt.</p>
 <p>Es werden weder Förderungen noch produktive Leistungen der Lehrlinge gegengerechnet. Der Rechner beziffert Übergabearbeit und schätzbare Folgen von Wissensverlust, nicht den Wert des Erfahrungswissens selbst.</p>
-</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte.</footer></main>
+</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte.</footer>
+<p class="printfooter">Förderungen und produktive Leistungen der Lehrlinge sind nicht gegengerechnet. Berechnet mit dem SCCH Kostenrechner: https://software-competence-center-hagenberg.github.io/wissensluecke/</p></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
