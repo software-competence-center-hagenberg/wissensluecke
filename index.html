@@ -116,15 +116,35 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 .breakdown>div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid currentColor}
 .breakdown dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .note{min-height:1.4em;margin:30px 0;font-weight:600}
+.actions+.method{margin-top:30px}
 .method p{margin:14px 0 0;max-width:820px}
 .scch-section--teal :focus-visible{border-radius:var(--radius-small)}
 
 @media print{
 .scch-section{padding:16px 0;background:none;color:var(--ink)}
 .scch-decal::before,.actions,.linkbtn{display:none}
+/* Nur Titel, Eingaben und Ergebnis drucken; Hinweise unter den Feldern beschreiben das Beispiel, nicht die eigenen Werte. */
+.hero p,.intro,.keybox,.notes,.field small,.proof,.method,.footer{display:none}
 .tag,.total strong{color:var(--ink)}
 .card{background:none;color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-.field,.cards,.subresult section{break-inside:avoid}
+.field,.cards,.subresult section,.effort{break-inside:avoid}
+h2,h3{break-after:avoid}
+/* Kompakt, damit Eingaben und Ergebnis auf wenige Seiten passen */
+body{font-size:13px}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
+.hero h1{margin:8px 0 0}
+.scch-section>h2{margin-bottom:8px}
+.scch-label{font-size:13px;margin-bottom:4px}
+.scch-field{height:34px;padding:8px 14px;font-size:14px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:14px}
+.field{padding-bottom:14px}
+.effort{padding:14px}.effort small{font-size:12px;margin-top:4px}
+.choice{margin:12px 0 6px}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.card{padding:12px}.card strong{font-size:17px}
+.subresult{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:20px}
+.breakdown>div{padding:6px 0}
+.note{margin:16px 0 0}
 .keyitem::before,.field summary::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -160,6 +180,7 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 <div><dt>Zusätzlicher Verlust nach der Übergabe</dt><dd id="outKnowledge">–</dd></div>
 </dl></section></div>
 <p class="note" role="status" id="status"></p>
+<div class="actions"><button class="scch-btn" id="print" type="button">Drucken oder als PDF speichern</button></div>
 <details class="method"><summary>So wird gerechnet · Methoden und Quellen</summary><p>Die Kostenrechnung orientiert sich an <a target="_blank" rel="noopener noreferrer" href="https://www.bmwet.gv.at/dam/jcr%3A33471e1e-496f-4ee4-9416-e8a4f9f7bdfd/%C3%B6ibf_Kosten_Nutzen_Analyse_Endbericht.pdf#page=26">[1] öibf ↗</a>. Das Modell verbindet die Einarbeitungsdauer aus <a target="_blank" rel="noopener noreferrer" href="https://forschungsnetzwerk.ams.at/dam/jcr%3A7cde7bb3-e50b-433b-8f24-d9796f6f93fe/Nutzen_Lehrlingsausbildung_ibw_Forschungsbericht-224.pdf#page=73">[2] ibw ↗</a> mit dem geschätzten Leistungsverlauf nach <a target="_blank" rel="noopener noreferrer" href="https://www.bibb.de/dienst/publikationen/download/9106">[3] BIBB ↗</a>. Die separate Bewertung entgangener Aufträge folgt der Deckungsbeitragsformel aus <a target="_blank" rel="noopener noreferrer" href="https://www.wko.at/ooe/bildung-lehre/fragenkatalog-geschaeftsprozesse-industriekaufmann-final.pdf#page=45">[7] WKO OÖ ↗</a>. Die Kombination ist eine eigene Modellrechnung. Summen werden vor der Rundung berechnet.</p>
 <p><strong>Ausbildung:</strong> Anzahl der Lehrlinge × (Betreuungsstunden × Stundensatz + Lehrlingseinkommen inkl. Nebenkosten + weitere Kosten je Lehrling). Lernzeit der Lehrlinge wird nicht nochmals als Lohnkosten verrechnet.</p>
 <p><strong>Übergabe:</strong> Anzahl der Pensionsabgänge × (Übergabestunden der ausscheidenden Person × deren Stundensatz + Einarbeitungswochen × Wochenstunden × Defizit in Prozent ÷ 100 × Stundensatz der Nachfolge). Das sind keine Pensionszahlungen. Zugerechnete Personalkosten sind nicht automatisch zusätzliche Auszahlungen.</p>
@@ -281,6 +302,7 @@ $('example').addEventListener('click',()=>{
  inputs.forEach(e=>{e.value=number.format(Number(e.dataset.demo))});
  $('include').checked=false;render();
 });
+$('print').addEventListener('click',()=>window.print());
 $('inputs').addEventListener('input',render);
 $('inputs').addEventListener('submit',e=>e.preventDefault());
 render();
