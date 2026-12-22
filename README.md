@@ -21,6 +21,10 @@ Das eingebaute Beispiel ist fiktiv; seine Werte sind keine Branchenrichtwerte. F
 
 Die Berechnung läuft vollständig im Browser. Eingaben werden nicht übertragen. Sie werden nur im `sessionStorage` des Browser-Tabs zwischengespeichert, damit sie beim Neuladen der Seite erhalten bleiben. „Eingaben zurücksetzen“ löscht sie sofort, sonst werden sie in der Regel mit dem Schließen des Tabs entfernt.
 
+Nur auf Knopfdruck („Eingaben in diesem Browser merken“) legt der Rechner zusätzlich eine Kopie im `localStorage` ab und lädt sie beim nächsten Öffnen. Spätere Änderungen werden erst mit „Gespeicherte Eingaben aktualisieren“ übernommen. „Gespeicherte Eingaben löschen“ und „Eingaben zurücksetzen“ entfernen die Kopie sofort. Nach 90 Tagen wird sie nicht mehr geladen und beim nächsten Öffnen des Rechners gelöscht.
+
+Alle GitHub-Pages-Projekte der Organisation teilen sich denselben Origin und könnten technisch auf die Kopie zugreifen.
+
 ## Entwicklung
 
 Die gesamte Anwendung steckt in [`index.html`](index.html): HTML, CSS, JavaScript und die eingebettete Schrift. Es gibt keine Abhängigkeiten und keinen Build-Schritt. Zum Testen die Datei direkt im Browser öffnen.

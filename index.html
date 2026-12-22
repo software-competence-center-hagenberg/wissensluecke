@@ -65,6 +65,9 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 .scch-section>h2{margin-bottom:18px}
 .intro{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
 .intro p{flex:1 1 380px;max-width:620px}
+.loaded{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.scch-btn[aria-disabled="true"]{background:none;color:inherit;opacity:.75;cursor:default}
+.scch-btn[aria-disabled="true"]:not(:focus-visible){box-shadow:0 0 0 1px currentColor inset}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .linkbtn{font:300 18px/1.4 var(--font-sans);padding:8px 0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:2px;text-align:left;cursor:pointer}
 .linkbtn:hover{text-decoration-thickness:2px}
@@ -127,7 +130,8 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 .breakdown>div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid currentColor}
 .breakdown dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .note{min-height:1.4em;margin:30px 0;font-weight:600}
-.actions+.method{margin-top:30px}
+.saveinfo{margin-top:14px}
+.saveinfo+.method{margin-top:30px}
 .method p{margin:14px 0 0;max-width:820px}
 .scch-section--teal :focus-visible{border-radius:var(--radius-small)}
 
@@ -135,7 +139,7 @@ a:focus-visible,summary:focus-visible,.linkbtn:focus-visible,.choice input:focus
 @media print{
 body{font-size:12px;line-height:1.3;font-weight:400}
 /* Nur Titel, Ergebnis und Eingaben drucken; Hinweise unter den Feldern beschreiben das Beispiel, nicht die eigenen Werte. */
-.scch-decal::before,.actions,.linkbtn,.hero p,.intro,.keybox,.notes,.muted,.choice,.field small,.effort small,.proof,.method,.footer{display:none}
+.scch-decal::before,.actions,.linkbtn,.hero p,.intro,.keybox,.notes,.muted,.saveinfo,.choice,.field small,.effort small,.proof,.method,.footer{display:none}
 section:has(>#opportunity[hidden]){display:none}
 /* Ergebnis vor den Eingaben */
 main{display:flex;flex-direction:column}
@@ -178,7 +182,7 @@ h2,h3{break-after:avoid}
 <h1>Zwischen Pensionierung &amp; Lehrstart: Wie teuer ist die Wissenslücke?</h1>
 <p>Schätzen Sie den Aufwand für die Lehrlingsausbildung und die Wissensübergabe bei Pensionierungen in den nächsten zwölf Monaten. Der Rechner trennt zurechenbare betriebliche Kosten vom Wert entgangener produktiver Arbeit.</p>
 </header><form id="inputs" autocomplete="off">
-<div class="intro scch-section scch-section--default"><p>Nutzen Sie eigene Daten oder testen Sie ein fiktives Beispiel mit intensiver Betreuung. Die Beispielwerte sind keine Branchenrichtwerte.</p><div class="actions"><button class="scch-btn" id="example" type="button">Fiktives Beispiel einsetzen</button><button class="linkbtn" type="button" id="clearInputs">Eingaben zurücksetzen</button></div></div><section class="keybox scch-section scch-section--grey-bright" aria-label="Legende"><h2>Legende zur Herkunft der Beispielwerte</h2><div class="keys"><div class="keyitem green">Empirisch oder kollektivvertraglich belegt</div><div class="keyitem yellow">Aus einer Studie abgeleitet oder als Rechenbeispiel übernommen</div><div class="keyitem orange">Freie Modellannahme – betrieblich prüfen</div><div class="keyitem grey">Betriebsabhängige Anzahl</div></div><p>Mit + öffnen Sie die Quellen und Annahmen je Feld. Die Farben beziehen sich auf die Beispielwerte. Sie bleiben bei eigenen Eingaben unverändert.</p><button class="linkbtn" type="button" id="toggleSources">Alle Quellenhinweise aufklappen</button></section><details class="notes scch-section scch-section--default"><summary>Quellen und Grenzen der Berechnung · Stand 22.12.2026</summary>
+<div class="intro scch-section scch-section--default"><p>Nutzen Sie eigene Daten oder testen Sie ein fiktives Beispiel mit intensiver Betreuung. Die Beispielwerte sind keine Branchenrichtwerte.</p><div class="actions"><button class="scch-btn" id="example" type="button">Fiktives Beispiel einsetzen</button><button class="linkbtn" type="button" id="clearInputs">Eingaben zurücksetzen</button></div><div class="loaded" id="loadedNote" hidden><span id="loadedText"></span> <button class="linkbtn" type="button" id="forgetLoaded">Gespeicherte Eingaben löschen</button></div></div><section class="keybox scch-section scch-section--grey-bright" aria-label="Legende"><h2>Legende zur Herkunft der Beispielwerte</h2><div class="keys"><div class="keyitem green">Empirisch oder kollektivvertraglich belegt</div><div class="keyitem yellow">Aus einer Studie abgeleitet oder als Rechenbeispiel übernommen</div><div class="keyitem orange">Freie Modellannahme – betrieblich prüfen</div><div class="keyitem grey">Betriebsabhängige Anzahl</div></div><p>Mit + öffnen Sie die Quellen und Annahmen je Feld. Die Farben beziehen sich auf die Beispielwerte. Sie bleiben bei eigenen Eingaben unverändert.</p><button class="linkbtn" type="button" id="toggleSources">Alle Quellenhinweise aufklappen</button></section><details class="notes scch-section scch-section--default"><summary>Quellen und Grenzen der Berechnung · Stand 22.12.2026</summary>
 <p>Die Hinweise unter den Feldern beschreiben das fiktive Beispiel. Eingetragene eigene Werte ändern diese Hinweise nicht. Für die Planung haben aktuelle Betriebsdaten Vorrang. Die verlinkten Quellen öffnen sich online.</p>
 <h3>Was das Beispiel abbildet</h3>
 <p>Die zehn Lehrlinge befinden sich im zweiten Lehrjahr. Die historischen Kostenmittelwerte sind nicht auf heutige Preise hochgerechnet. Bei gemischten Lehrjahren die Gesamtkosten der Gruppe durch die Anzahl der Lehrlinge teilen. Der Beispielbetrieb betreut intensiv. Allein die Betreuung kostet 9.000 € pro Person. Zum Vergleich liegen die weiteren Personalkosten der Studie einschließlich Betreuung, Verwaltung und Rekrutierung bei durchschnittlich 7.043 € im zweiten Lehrjahr. Dieser Vergleichswert fließt nicht zusätzlich ein.</p>
@@ -205,13 +209,14 @@ h2,h3{break-after:avoid}
 <div><dt>Zusätzlicher Verlust nach der Übergabe</dt><dd id="outKnowledge">–</dd></div>
 </dl></section></div>
 <p class="note" role="status" id="status"></p>
-<div class="actions"><button class="scch-btn" id="print" type="button">Drucken oder als PDF speichern</button></div>
+<div class="actions"><button class="scch-btn" id="print" type="button">Drucken oder als PDF speichern</button><button class="scch-btn" id="saveInputs" type="button">Eingaben in diesem Browser merken</button><button class="linkbtn" id="forget" type="button" hidden>Gespeicherte Eingaben löschen</button></div>
+<p class="saveinfo" role="status" id="saveInfo"></p>
 <details class="method"><summary>So wird gerechnet · Methoden und Quellen</summary><p>Die Kostenrechnung orientiert sich an <a target="_blank" rel="noopener noreferrer" href="https://www.bmwet.gv.at/dam/jcr%3A33471e1e-496f-4ee4-9416-e8a4f9f7bdfd/%C3%B6ibf_Kosten_Nutzen_Analyse_Endbericht.pdf#page=26">[1] öibf ↗</a>. Das Modell verbindet die Einarbeitungsdauer aus <a target="_blank" rel="noopener noreferrer" href="https://forschungsnetzwerk.ams.at/dam/jcr%3A7cde7bb3-e50b-433b-8f24-d9796f6f93fe/Nutzen_Lehrlingsausbildung_ibw_Forschungsbericht-224.pdf#page=74">[2] ibw ↗</a> mit dem geschätzten Leistungsverlauf nach <a target="_blank" rel="noopener noreferrer" href="https://www.bibb.de/dienst/publikationen/download/9106">[3] BIBB ↗</a>. Die separate Bewertung entgangener Aufträge folgt der Deckungsbeitragsformel aus <a target="_blank" rel="noopener noreferrer" href="https://www.wko.at/ooe/bildung-lehre/fragenkatalog-geschaeftsprozesse-industriekaufmann-final.pdf#page=45">[7] WKO OÖ ↗</a>. Die Kombination ist eine eigene Modellrechnung. Summen werden vor der Rundung berechnet.</p>
 <p><strong>Ausbildung:</strong> Anzahl der Lehrlinge × (Betreuungsstunden × Stundensatz + Lehrlingseinkommen inkl. Nebenkosten + weitere Kosten je Lehrling). Lernzeit der Lehrlinge wird nicht nochmals als Lohnkosten verrechnet.</p>
 <p><strong>Übergabe:</strong> Anzahl der Pensionsabgänge × (Übergabestunden der ausscheidenden Person × deren Stundensatz + Einarbeitungswochen × Wochenstunden × Defizit in Prozent ÷ 100 × Stundensatz der Nachfolge). Das sind keine Pensionszahlungen. Zugerechnete Personalkosten sind nicht automatisch zusätzliche Auszahlungen.</p>
 <p><strong>Opportunitätskosten:</strong> Entgangene Stunden je Lehrling bzw. Abgang × jeweilige Anzahl × entgangener Beitrag pro Stunde. Geben Sie 0 ein, wenn kein Produktivitätsverlust angesetzt wird. Der Wert entgangener Arbeit wird getrennt ausgewiesen und nicht zu den betrieblichen Kosten addiert, damit derselbe Zeitaufwand nicht doppelt in einer Gesamtsumme steckt.</p>
 <p>Es werden weder Förderungen noch produktive Leistungen der Lehrlinge gegengerechnet. Der Rechner beziffert Übergabearbeit und schätzbare Folgen von Wissensverlust, nicht den Wert des Erfahrungswissens selbst.</p>
-</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Eingaben werden nur in diesem Browser-Tab zwischengespeichert und nicht übertragen. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte. <span class="version">Version 1.1.0</span><br>© 2026 Software Competence Center Hagenberg GmbH</footer>
+</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Eingaben werden nicht übertragen. Sie werden nur in diesem Browser-Tab zwischengespeichert, auf Wunsch bis zu 90 Tage in diesem Browser. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte. <span class="version">Version 1.1.0</span><br>© 2026 Software Competence Center Hagenberg GmbH</footer>
 <p class="printfooter">Förderungen und produktive Leistungen der Lehrlinge sind nicht gegengerechnet. Berechnet mit dem SCCH Kostenrechner<span id="printversion"></span>: https://software-competence-center-hagenberg.github.io/wissensluecke/ · © 2026 Software Competence Center Hagenberg GmbH</p></main>
 <script>
 'use strict';
@@ -279,28 +284,65 @@ inputs.forEach(e=>{
  e.addEventListener('focus',()=>{if(isValid(e)){e.value=String(valueOf(e)).replace('.',',');e.select();}});
  e.addEventListener('blur',()=>{if(isValid(e))e.value=number.format(valueOf(e));});
 });
-// Eingaben überstehen das Neuladen, bleiben aber auf diesen Tab beschränkt. Der Schlüssel trägt den Projektnamen, weil sich alle GitHub-Pages-Projekte der Organisation einen Origin teilen.
-const storageKey='wissensluecke.inputs';
+// Eingaben überstehen das Neuladen, bleiben aber auf diesen Tab beschränkt. Nur auf Knopfdruck kommt eine Kopie in den localStorage.
+// Die Schlüssel tragen den Projektnamen, weil sich alle GitHub-Pages-Projekte der Organisation einen Origin teilen.
+const storageKey='wissensluecke.inputs',savedKey='wissensluecke.saved',savedDays=90;
+const date=new Intl.DateTimeFormat('de-AT',{dateStyle:'medium'});
+const snapshot=()=>({
+ values:Object.fromEntries(inputs.filter(e=>!isEmpty(e)).map(e=>[e.id,isValid(e)?number.format(valueOf(e)):e.value])),
+ include:$('include').checked
+});
+const isBlank=state=>!state.include&&!Object.keys(state.values).length;
 function save(){
  try{
-  const values=Object.fromEntries(inputs.filter(e=>!isEmpty(e)).map(e=>[e.id,e.value]));
-  const include=$('include').checked;
-  if(include||Object.keys(values).length)sessionStorage.setItem(storageKey,JSON.stringify({values,include}));
-  else sessionStorage.removeItem(storageKey);
+  const state=snapshot();
+  if(isBlank(state))sessionStorage.removeItem(storageKey);
+  else sessionStorage.setItem(storageKey,JSON.stringify(state));
  }catch{/* Speicher gesperrt oder voll: Der Rechner funktioniert auch ohne. */}
 }
+// Gespeicherte Kopie oder null; abgelaufene und unlesbare Kopien werden dabei gelöscht.
+function readSaved(){
+ try{
+  const text=localStorage.getItem(savedKey);
+  if(text===null)return null;
+  try{
+   const saved=JSON.parse(text),age=Date.now()-saved.savedAt;
+   if(saved.values&&age>=0&&age<=savedDays*864e5)return saved;
+  }catch{/* unlesbar */}
+  localStorage.removeItem(savedKey);
+ }catch{/* Speicher gesperrt */}
+ return null;
+}
+function forgetSaved(){
+ try{localStorage.removeItem(savedKey);}catch{/* Speicher gesperrt: Es gibt keine Kopie. */}
+ $('loadedNote').hidden=true;
+}
+function fill(state){
+ inputs.forEach(e=>{
+  const value=state.values?.[e.id];
+  if(typeof value==='string')e.value=value;
+ });
+ $('include').checked=state.include===true;
+}
 function restore(){
+ const saved=readSaved();
  try{
   const stored=JSON.parse(sessionStorage.getItem(storageKey));
-  if(!stored)return;
-  inputs.forEach(e=>{
-   const value=stored.values?.[e.id];
-   if(typeof value!=='string')return;
-   e.value=value;
-   if(isValid(e))e.value=number.format(valueOf(e));
-  });
-  $('include').checked=stored.include===true;
- }catch{/* Speicher gesperrt oder Inhalt unlesbar: mit leeren Feldern starten. */}
+  if(stored){fill(stored);return;}
+ }catch{/* Speicher gesperrt oder Inhalt unlesbar */}
+ if(!saved)return;
+ fill(saved);
+ $('loadedText').textContent='Gespeicherte Eingaben vom '+date.format(saved.savedAt)+' geladen.';
+ $('loadedNote').hidden=false;
+}
+function renderSaved(){
+ const saved=readSaved(),state=snapshot();
+ const changed=!saved||JSON.stringify(state)!==JSON.stringify({values:saved.values,include:saved.include});
+ $('saveInputs').textContent=saved?'Gespeicherte Eingaben aktualisieren':'Eingaben in diesem Browser merken';
+ $('saveInputs').setAttribute('aria-disabled',String(!changed||isBlank(state)));
+ $('forget').hidden=!saved;
+ $('saveInfo').textContent=saved?'Gespeichert am '+date.format(saved.savedAt)+'.'+(changed?' Spätere Änderungen sind noch nicht gespeichert.':'')
+ :'Bis zu '+savedDays+' Tage, keine Übertragung. Nicht auf gemeinsam genutzten Geräten verwenden.';
 }
 const sum=(...v)=>v.includes(null)?null:v.reduce((a,b)=>a+b,0);
 function scaled(count,unit){
@@ -328,6 +370,7 @@ function calculate(d){
 }
 function render(){
  save();
+ renderSaved();
  const on=$('include').checked;
  $('opportunity').hidden=!on;$('oppBreakdown').hidden=!on;
  const d=Object.fromEntries(inputs.map(e=>[e.id,get(e.id,e.id==='other')]));
@@ -354,7 +397,9 @@ function render(){
  :on?'Die Opportunitätskosten sind separat ausgewiesen und nicht in der betrieblichen Summe enthalten.':'Die betrieblichen Kosten sind berechnet. Die Opportunitätskosten wurden nicht bewertet.';
 }
 $('clearInputs').addEventListener('click',()=>{
- if(inputs.some(e=>!isEmpty(e))&&!confirm('Alle Eingaben löschen?'))return;
+ const saved=readSaved();
+ if((saved||inputs.some(e=>!isEmpty(e)))&&!confirm(saved?'Alle Eingaben und die in diesem Browser gespeicherte Kopie löschen?':'Alle Eingaben löschen?'))return;
+ forgetSaved();
  inputs.forEach(field=>{field.value='';});
  $('include').checked=false;
  render();
@@ -366,6 +411,16 @@ $('example').addEventListener('click',()=>{
  inputs.forEach(e=>{e.value=number.format(Number(e.dataset.demo))});
  $('include').checked=false;render();
 });
+$('saveInputs').addEventListener('click',()=>{
+ if($('saveInputs').getAttribute('aria-disabled')==='true')return;
+ try{localStorage.setItem(savedKey,JSON.stringify({...snapshot(),savedAt:Date.now()}));}
+ catch{$('saveInfo').textContent='Speichern nicht möglich. Der Browser blockiert den Speicher oder er ist voll.';return;}
+ $('loadedNote').hidden=true;
+ renderSaved();
+});
+$('forget').addEventListener('click',()=>{forgetSaved();renderSaved();$('saveInputs').focus({preventScroll:true});});
+$('forgetLoaded').addEventListener('click',()=>{forgetSaved();renderSaved();$('clearInputs').focus({preventScroll:true});});
+addEventListener('storage',renderSaved);
 $('print').addEventListener('click',()=>window.print());
 $('inputs').addEventListener('input',render);
 $('inputs').addEventListener('submit',e=>e.preventDefault());
