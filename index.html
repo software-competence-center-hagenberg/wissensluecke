@@ -211,7 +211,7 @@ h2,h3{break-after:avoid}
 <p><strong>Übergabe:</strong> Anzahl der Pensionsabgänge × (Übergabestunden der ausscheidenden Person × deren Stundensatz + Einarbeitungswochen × Wochenstunden × Defizit in Prozent ÷ 100 × Stundensatz der Nachfolge). Das sind keine Pensionszahlungen. Zugerechnete Personalkosten sind nicht automatisch zusätzliche Auszahlungen.</p>
 <p><strong>Opportunitätskosten:</strong> Entgangene Stunden je Lehrling bzw. Abgang × jeweilige Anzahl × entgangener Beitrag pro Stunde. Geben Sie 0 ein, wenn kein Produktivitätsverlust angesetzt wird. Der Wert entgangener Arbeit wird getrennt ausgewiesen und nicht zu den betrieblichen Kosten addiert, damit derselbe Zeitaufwand nicht doppelt in einer Gesamtsumme steckt.</p>
 <p>Es werden weder Förderungen noch produktive Leistungen der Lehrlinge gegengerechnet. Der Rechner beziffert Übergabearbeit und schätzbare Folgen von Wissensverlust, nicht den Wert des Erfahrungswissens selbst.</p>
-</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte. <span class="version">Version 1.0.1</span><br>© 2026 Software Competence Center Hagenberg GmbH</footer>
+</details></section><footer class="footer scch-section scch-section--black">Die Berechnung erfolgt lokal. Eingaben werden nur in diesem Browser-Tab zwischengespeichert und nicht übertragen. Quellenlinks öffnen externe Seiten ohne die eingegebenen Werte. <span class="version">Version 1.1.0</span><br>© 2026 Software Competence Center Hagenberg GmbH</footer>
 <p class="printfooter">Förderungen und produktive Leistungen der Lehrlinge sind nicht gegengerechnet. Berechnet mit dem SCCH Kostenrechner<span id="printversion"></span>: https://software-competence-center-hagenberg.github.io/wissensluecke/ · © 2026 Software Competence Center Hagenberg GmbH</p></main>
 <script>
 'use strict';
@@ -279,6 +279,29 @@ inputs.forEach(e=>{
  e.addEventListener('focus',()=>{if(isValid(e)){e.value=String(valueOf(e)).replace('.',',');e.select();}});
  e.addEventListener('blur',()=>{if(isValid(e))e.value=number.format(valueOf(e));});
 });
+// Eingaben überstehen das Neuladen, bleiben aber auf diesen Tab beschränkt. Der Schlüssel trägt den Projektnamen, weil sich alle GitHub-Pages-Projekte der Organisation einen Origin teilen.
+const storageKey='wissensluecke.inputs';
+function save(){
+ try{
+  const values=Object.fromEntries(inputs.filter(e=>!isEmpty(e)).map(e=>[e.id,e.value]));
+  const include=$('include').checked;
+  if(include||Object.keys(values).length)sessionStorage.setItem(storageKey,JSON.stringify({values,include}));
+  else sessionStorage.removeItem(storageKey);
+ }catch{/* Speicher gesperrt oder voll: Der Rechner funktioniert auch ohne. */}
+}
+function restore(){
+ try{
+  const stored=JSON.parse(sessionStorage.getItem(storageKey));
+  if(!stored)return;
+  inputs.forEach(e=>{
+   const value=stored.values?.[e.id];
+   if(typeof value!=='string')return;
+   e.value=value;
+   if(isValid(e))e.value=number.format(valueOf(e));
+  });
+  $('include').checked=stored.include===true;
+ }catch{/* Speicher gesperrt oder Inhalt unlesbar: mit leeren Feldern starten. */}
+}
 const sum=(...v)=>v.includes(null)?null:v.reduce((a,b)=>a+b,0);
 function scaled(count,unit){
  if(count===null)return null;
@@ -304,6 +327,7 @@ function calculate(d){
  return {training,transfer,directTotal:sum(training,transfer),oppTotal:sum(prodTrain,prodTransfer,knowledge),outTrainer:trainer,outWage:wage,outOther:other,outOutgoing:outgoing,outIncoming:incoming,outProdTrain:prodTrain,outProdTransfer:prodTransfer,outKnowledge:knowledge};
 }
 function render(){
+ save();
  const on=$('include').checked;
  $('opportunity').hidden=!on;$('oppBreakdown').hidden=!on;
  const d=Object.fromEntries(inputs.map(e=>[e.id,get(e.id,e.id==='other')]));
@@ -345,5 +369,6 @@ $('example').addEventListener('click',()=>{
 $('print').addEventListener('click',()=>window.print());
 $('inputs').addEventListener('input',render);
 $('inputs').addEventListener('submit',e=>e.preventDefault());
+restore();
 render();
 </script></body></html>

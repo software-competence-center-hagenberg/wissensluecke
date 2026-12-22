@@ -19,7 +19,7 @@ Das eingebaute Beispiel ist fiktiv; seine Werte sind keine Branchenrichtwerte. F
 
 ## Datenschutz
 
-Die Berechnung läuft vollständig im Browser. Eingaben werden weder übertragen noch gespeichert und gehen beim Neuladen der Seite verloren.
+Die Berechnung läuft vollständig im Browser. Eingaben werden nicht übertragen. Sie werden nur im `sessionStorage` des Browser-Tabs zwischengespeichert, damit sie beim Neuladen der Seite erhalten bleiben. „Eingaben zurücksetzen“ löscht sie sofort, sonst werden sie in der Regel mit dem Schließen des Tabs entfernt.
 
 ## Entwicklung
 
