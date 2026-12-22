@@ -40,4 +40,8 @@ Die Einstellungen liegen im Repository unter *Settings → Pages*.
 
 ## Schrift
 
-[Manrope](https://github.com/sharanda/manrope), eingebettet unter der SIL Open Font License 1.1.
+[Manrope](https://github.com/sharanda/manrope), eingebettet unter der [SIL Open Font License 1.1](https://openfontlicense.org). Copyright 2019 The Manrope Project Authors.
+
+## Copyright
+
+© 2026 Software Competence Center Hagenberg GmbH
